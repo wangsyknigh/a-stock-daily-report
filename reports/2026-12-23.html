@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A股晨间分析日报 - 2026年12月23日</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --color-up: #ef4444;
+            --color-down: #22c55e;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 16px 40px;
+        }
+
+        /* 顶部头图区域 */
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d1b69 50%, #1a1a2e 100%);
+            padding: 32px 20px 24px;
+            margin: 0 -16px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(139,92,246,0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(3deg); }
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .header .date {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .header .update-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            position: relative;
+            margin-top: 4px;
+        }
+
+        /* 卡片样式 */
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 24px 0 12px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(139,92,246,0.08));
+            border-left: 3px solid var(--accent-blue);
+            border-radius: 0 8px 8px 0;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 16px 0 8px;
+            padding: 8px 12px;
+            background: rgba(59,130,246,0.06);
+            border-radius: 6px;
+        }
+
+        h1 {
+            display: none; /* 隐藏MD中的顶级标题，用header替代 */
+        }
+
+        /* 段落 */
+        p {
+            margin: 8px 0;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        /* 表格 */
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 12px 0;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.15));
+        }
+
+        th {
+            padding: 10px 8px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            font-size: 0.82rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 9px 8px;
+            border-bottom: 1px solid rgba(51,65,85,0.5);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(59,130,246,0.05);
+        }
+
+        /* 涨跌颜色 */
+        .up {
+            color: var(--color-up);
+            font-weight: 600;
+        }
+
+        .down {
+            color: var(--color-down);
+            font-weight: 600;
+        }
+
+        /* 引用块 */
+        blockquote {
+            margin: 12px 0;
+            padding: 12px 16px;
+            background: rgba(234,179,8,0.08);
+            border-left: 3px solid #eab308;
+            border-radius: 0 6px 6px 0;
+            color: #fbbf24;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        /* 列表 */
+        ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 6px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* 水平线 */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            margin: 20px 0;
+        }
+
+        /* 强调文字 */
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* 底部免责声明 */
+        .footer {
+            margin-top: 32px;
+            padding: 16px;
+            background: rgba(239,68,68,0.06);
+            border: 1px solid rgba(239,68,68,0.15);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            line-height: 1.6;
+        }
+
+        /* 快捷导航 */
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 20px;
+            padding: 10px 12px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-bar a {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(59,130,246,0.1);
+            color: #60a5fa;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-bar a:hover {
+            background: rgba(59,130,246,0.25);
+            transform: translateY(-1px);
+        }
+
+        /* 指标卡片 */
+        .index-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .index-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 14px 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .index-card .name {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .index-card .value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .index-card .change {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .index-card .change.up {
+            color: var(--color-up);
+        }
+
+        .index-card .change.down {
+            color: var(--color-down);
+        }
+
+        .index-card .volume {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* 回到顶部 */
+        .back-top {
+            position: fixed;
+            bottom: 24px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(59,130,246,0.4);
+            display: none;
+            z-index: 100;
+            transition: transform 0.2s;
+        }
+
+        .back-top:hover {
+            transform: scale(1.1);
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 12px 32px;
+            }
+
+            .header {
+                padding: 24px 16px 20px;
+                margin: 0 -12px 16px;
+            }
+
+            .header h1 {
+                font-size: 1.35rem;
+            }
+
+            h2 {
+                font-size: 1.05rem;
+                padding: 10px 12px;
+                margin: 20px 0 10px;
+            }
+
+            h3 {
+                font-size: 0.95rem;
+            }
+
+            table {
+                font-size: 0.75rem;
+            }
+
+            th, td {
+                padding: 7px 5px;
+            }
+
+            .index-cards {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .index-card .value {
+                font-size: 1rem;
+            }
+
+            .nav-bar {
+                gap: 5px;
+                padding: 8px 10px;
+            }
+
+            .nav-bar a {
+                padding: 4px 10px;
+                font-size: 0.72rem;
+            }
+        }
+
+        /* 宽屏优化 */
+        @media (min-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 0 24px 48px;
+            }
+
+            .header {
+                padding: 40px 32px 28px;
+                margin: 0 -24px 24px;
+            }
+
+            .header h1 {
+                font-size: 1.9rem;
+            }
+
+            .index-cards {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>A股晨间分析日报</h1>
+            <div class="date">2026年12月23日</div>
+        </div>
+
+        <nav class="nav-bar">
+            <a href="#section-1">大盘概览</a>
+            <a href="#section-2">热门板块</a>
+            <a href="#section-3">资金动向</a>
+            <a href="#section-4">潜力股</a>
+            <a href="#section-5">个股策略</a>
+            <a href="#section-6">风险提示</a>
+        </nav>
+
+        <div id="report-content">
+<h1>A股晨间分析报告 · 2026年12月23日</h1>
+<p><strong>数据基准：2026年12月22日（周二）收盘｜编制时间：12月23日 10:00（盘前版）</strong></p>
+<blockquote>本期全部行情、资金、板块数据来自公开权威源（东方财富妙想数据库、腾讯财经行情、新浪财经K线、财联社/上海证券报/证券时报/同花顺/东方财富/新华财经公开报道），未做任何模拟或估算填补。不同数据源的口径差异已在文中显式标注。</blockquote>
+<hr>
+<h2>一、大盘概览</h2>
+<h3>1.1 四大指数收盘（12月22日）</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>指数</th><th>收盘点位</th><th>涨跌幅</th><th>成交额</th><th>趋势简述</th></tr></thead>
+  <tbody>
+    <tr><td>上证指数</td><td>3603.06</td><td><strong><span class="down">-0.58%</span></strong>（妙想/媒体<span class="down">-0.59%</span>）</td><td>6441.87亿</td><td>低开3620.39、冲高3627.82后回落，最低3595.26、<strong>振幅0.90%</strong>；<strong>同时失守MA5(3617.05)<span class="down">-0.39%</span>、MA10(3626.23)<span class="down">-0.64%</span>、MA20(3617.03)<span class="down">-0.39%</span></strong>，距MA60(3672.91) <span class="down">-1.90%</span>、距60日高 <strong><span class="down">-8.83%</span></strong>；午后跌幅扩大、尾盘沪深300ETF华泰柏瑞成交195.6亿（创近11个月天量）承接，<strong>险守3600点</strong></td></tr>
+    <tr><td>深证成指</td><td>10621.37</td><td><strong><span class="down">-1.95%</span></strong></td><td>7898.26亿</td><td>开10810.58、最高10871.72、最低10620.22（收盘接近全天最低），<strong>振幅2.32%</strong>；<strong>跌破MA5(10759.27)<span class="down">-1.28%</span>、MA10(10746.40)<span class="down">-1.16%</span>、MA20(10738.49)<span class="down">-1.09%</span></strong>；距MA60(11332.09) <span class="down">-6.27%</span>、距60日高 <strong><span class="down">-22.61%</span></strong></td></tr>
+    <tr><td>创业板指</td><td>2284.84</td><td><strong><span class="down">-3.40%</span></strong></td><td>3670.79亿</td><td>高开2360.03、冲高2380.04后单边下行，<strong>收在全天最低2284.84</strong>，<strong>振幅4.02%</strong>；<strong>跌破MA5(2342.85)<span class="down">-2.48%</span>、MA20(2354.75)<span class="down">-2.97%</span>、MA60(2567.92)<span class="down">-11.02%</span></strong>；距60日高 <strong><span class="down">-32.80%</span></strong>；权重AI硬件/半导体/存储集中杀跌</td></tr>
+    <tr><td>科创50</td><td>1280.35</td><td><strong><span class="down">-3.73%</span></strong></td><td>876.03亿</td><td>开1324.73、高1334.82、低1277.25，<strong>振幅4.33%</strong>；<strong>失守MA5(1327.63)<span class="down">-3.56%</span>、MA20(1338.19)<span class="down">-4.32%</span>、MA60(1339.45)<span class="down">-4.41%</span></strong>；<strong>四连阴创月内新低</strong>，距60日高 <strong><span class="down">-23.10%</span></strong>；半导体/存储/光芯片权重拖累</td></tr>
+    <tr><td>北证50</td><td>804.67</td><td><strong><span class="down">-3.01%</span></strong></td><td>93.02亿</td><td>小微盘同步降温，成交93.02亿较12/21的87.52亿小幅放大5.50亿</td></tr>
+  </tbody>
+</table></div>
+<p><strong>量能</strong>：沪深两市合计 <strong>14340.13亿</strong>（沪6441.87 + 深7898.26），较12月21日的13598.87亿 <strong>放量741.26亿（<span class="up">+5.45%</span>）</strong>；沪深京三市合计 <strong>14433.15亿</strong>（含北证50 93.02亿；媒体口径1.44万亿、14432亿），较上日13686.39亿 <strong>放量746.76亿（<span class="up">+5.46%</span>）</strong>，<strong>连续第7个交易日低于1.5万亿</strong>，但为12月中旬以来最大单日成交——<strong>属"放量下跌"，并非缩量阴跌</strong>。</p>
+<p><strong>一句话定性</strong>：这是一根<strong>"高开冲高回落、放量普跌、权重护盘与AI硬件崩塌并存"</strong>的K线——隔夜美国众议院以331票全票通过《2026年出口管制现代化法案》（含MATCH/AI OVERWATCH/Chip Security条款）并送交总统签署，叠加OpenAI发布GPT-Ada引发"硬件通缩"担忧，<strong>通信设备<span class="down">-7.22%</span>、元件<span class="down">-7.15%</span>、CPO<span class="down">-5.82%</span>、PCB<span class="down">-4.90%</span>、半导体<span class="down">-4.17%</span></strong> 全线重挫，"易中天"（新易盛<span class="down">-11.06%</span>、天孚通信<span class="down">-10.15%</span>、中际旭创<span class="down">-9.91%</span>）集体深蹲；前一日暴涨的网络安全/量子科技/信创一日退潮（格尔软件、神州信息、二六三、电科数字、电科芯片跌停）。资金转向 <strong>食品饮料<span class="up">+1.70%</span>（零食<span class="up">+3.72%</span>、白酒<span class="up">+2.01%</span>）、石油石化<span class="up">+1.53%</span>、银行<span class="up">+1.48%</span>、煤炭<span class="up">+1.28%</span>、交通运输<span class="up">+0.84%</span></strong> 等防御与红利方向；全市场 <strong>1048涨/4078跌</strong>（涨跌比约1:3.9）、<strong>涨停36家/跌停28家</strong>、主力资金 <strong>净流出622.85亿</strong>。<strong>本质是"外部出口管制冲击 × 前一日主题性资金退潮"的共振，属结构性再平衡，而非全面性恐慌（沪深300仅<span class="down">-0.78%</span>、上证50 <span class="down">-0.04%</span>）。</strong></p>
+<h3>1.2 市场宽度与情绪指标</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>上涨 / 下跌 / 平盘</td><td><strong>1048 / 4078 / 89</strong>（东方财富妙想·全A口径，合计5215只）；媒体口径：Wind 1081/4402/98、Choice 1060/4132</td><td>涨跌比 <strong>1 : 3.89</strong>（12/21为5.89:1），上涨占比仅20.1%——<strong>由前一日84%的普涨骤降至两成，赚钱效应大幅逆转</strong></td></tr>
+    <tr><td>涨停 / 跌停</td><td><strong>36 / 28</strong>（妙想·东财全A口径）；财联社口径：31股涨停（不含ST）、28股炸板、<strong>封板率53%</strong>、连板股11只、<strong>连板晋级率22.22%</strong>（前值约50%）</td><td>涨停较12/21的92家 <strong>减少56家</strong>、跌停由18家 <strong>增至28家</strong>；<strong>最高标国光电器尾盘跌停（断板）</strong>，西安饮食、首开股份、格尔软件、神州信息、二六三、东信和平、电科芯片、深南电路等跌停；涨停结构：食品饮料（来伊份2连板、良品铺子、安记食品、日辰股份）、海南自贸（凯撒旅业3连板、海汽集团3天2板）、机器人（粤宏远A 4连板、圣龙股份、铭利达、锋龙股份、秦川机床）、华为算力（荣联科技3天2板）、稀土永磁（英洛华涨停）、可控核聚变（融发核电）、地产链（中交发展涨停、我爱我家<span class="up">+9.40%</span>）、创新药（石药景峰、双成药业）</td></tr>
+    <tr><td>两市主力资金</td><td>妙想·沪深A股板块口径 <strong>净流出622.85亿</strong>；申万30行业合计 <strong>-625.64亿</strong>（8正/22负）</td><td>财联社盯盘：主力净流入 <strong>稀土永磁、银行、减速器</strong> 等板块，净流出 <strong>华为产业链（超231亿）、芯片产业链、5G概念</strong>；个股 <strong>北方稀土净买入超5亿居首</strong>，襄阳轴承、锋龙股份、兆威机电净流入居前；<strong>新易盛遭净卖出超26亿居首</strong>，中际旭创、东山精密、长鑫科技净流出居前</td></tr>
+    <tr><td>两融余额</td><td><strong>20717.78亿</strong>（妙想·沪深A股口径，12/22；其中融资余额20492.18亿），较12/21的20803.35亿 <strong>-85.57亿</strong></td><td>杠杆资金转小幅减仓（12/21为+39.16亿）；注：证券时报/Wind三市口径12/21为2.23万亿，与本口径差异约1500亿，<strong>仅作趋势参考、不跨口径混比</strong></td></tr>
+    <tr><td>北向资金</td><td>成交总额 <strong>1693.03亿</strong>（沪股通808.35亿 + 深股通884.68亿，妙想；已不再披露实时净买入）</td><td>较12/21的1684.32亿微增8.71亿；沪股通领涨股 <strong>红四方<span class="up">+10.01%</span></strong>、深股通领涨股 <strong>广田集团<span class="up">+10.31%</span></strong></td></tr>
+    <tr><td>ETF承接</td><td>沪深300ETF华泰柏瑞成交 <strong>195.6亿</strong>（较上日增超3.2倍，刷新2026/1/28以来天量）；科创50ETF易方达62.1亿（+1.6倍）、上证50ETF华夏58.3亿（+2.2倍）、中证500ETF嘉实31.5亿（+5.6倍）</td><td>12月以来股票型ETF累计净流入约 <strong>1425.12亿</strong>，12/3以来连续13个交易日净流入合计约1570亿（Choice口径）——<strong>"托而不举"的护盘资金在尾盘集中放量承接</strong></td></tr>
+  </tbody>
+</table></div>
+<p><strong>量能与宽度结论</strong>：<strong>"放量741亿至1.44万亿 + 涨跌比1:3.89（1048/4078）+ 涨停36<跌停28 + 主力净流出622.85亿"</strong> 四者叠加，是典型的<strong>外部冲击下的放量调整</strong>：量能放大说明抛售是有量的（分歧加剧），而非缩量阴跌的被动出清；但尾盘宽基ETF爆量承接、沪深300仅<span class="down">-0.78%</span>、上证50 <span class="down">-0.04%</span>，说明<strong>护盘资金在"托"而非"举"</strong>，市场未现全面恐慌，也尚未出现趋势反转信号。<strong>结论：仓位应下调一档至三成左右，结构上以红利/食品饮料/银行等防御底仓 + 资金仍在正的汽车/机械（机器人）方向为主，AI硬件链在筹码与情绪消化前不接飞刀。</strong></p>
+<h3>1.3 宽基与风格指数（12月22日）</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>指数</th><th>收盘</th><th>涨跌幅</th><th>距MA20</th><th>距60日高</th></tr></thead>
+  <tbody>
+    <tr><td>中证红利</td><td>5564.41</td><td><strong><span class="up">+0.65%</span>（最强）</strong></td><td><span class="up">+0.95%</span></td><td><span class="down">-1.91%</span></td></tr>
+    <tr><td>上证50</td><td>2765.18</td><td><span class="down">-0.04%</span></td><td><span class="down">-1.34%</span></td><td><span class="down">-4.62%</span></td></tr>
+    <tr><td>上证180</td><td>9036.67</td><td><span class="down">-0.19%</span></td><td><span class="down">-0.69%</span></td><td><span class="down">-6.97%</span></td></tr>
+    <tr><td>沪深300</td><td>3956.55</td><td><span class="down">-0.78%</span></td><td><span class="down">-1.24%</span></td><td><span class="down">-12.94%</span></td></tr>
+    <tr><td>上证380</td><td>5957.27</td><td><span class="down">-1.27%</span></td><td><span class="up">+0.71%</span></td><td><span class="down">-14.02%</span></td></tr>
+    <tr><td>中证500</td><td>6485.18</td><td><span class="down">-1.32%</span></td><td><span class="up">+0.66%</span></td><td><span class="down">-17.16%</span></td></tr>
+    <tr><td>创业板50</td><td>3808.00</td><td><span class="down">-1.68%</span></td><td><span class="down">-0.50%</span></td><td><span class="down">-20.14%</span></td></tr>
+    <tr><td>国证2000</td><td>8182.88</td><td><span class="down">-1.76%</span></td><td><span class="up">+1.14%</span></td><td><span class="down">-19.84%</span></td></tr>
+    <tr><td>中证1000</td><td>6132.67</td><td><span class="down">-2.02%</span></td><td><span class="up">+0.48%</span></td><td><span class="down">-20.96%</span></td></tr>
+  </tbody>
+</table></div>
+<p><strong>风格特征</strong>：<strong>中证红利<span class="up">+0.65%</span> > 上证50 <span class="down">-0.04%</span> > 上证180 <span class="down">-0.19%</span> > 沪深300 <span class="down">-0.78%</span> > 上证380 <span class="down">-1.27%</span> > 中证500 <span class="down">-1.32%</span> > 创业板50 <span class="down">-1.68%</span> > 国证2000 <span class="down">-1.76%</span> > 中证1000 <span class="down">-2.02%</span></strong>。与12/21（国证2000<span class="up">+2.29%</span>最强、中证红利<span class="down">-0.66%</span>最弱）<strong>完全反转</strong>：资金从"小微盘题材+科技成长"撤向"红利+大金融+消费防御"；<strong>中证红利重新站上MA5/MA10/MA20/MA60，距60日高仅<span class="down">-1.91%</span>，是当前最完整的多头结构</strong>。同时需注意，中证1000/国证2000虽跑输，但仍站在MA20上方（<span class="up">+0.48%</span>/<span class="up">+1.14%</span>），小微盘趋势尚未破坏。</p>
+<p><strong>隔夜外盘（12月22日美东，北京时间12/23凌晨）</strong>：<strong>美股三大指数全线收跌</strong>——道指 <strong>49781.23 <span class="down">-0.04%</span></strong>、标普500 <strong>7318.07 <span class="down">-0.42%</span></strong>、纳指 <strong>24745.98 <span class="down">-1.08%</span></strong>。<strong>芯片与光通信重挫</strong>：费城半导体指数 <strong><span class="down">-4.57%</span></strong>，英伟达 <strong><span class="down">-4.60%</span></strong>（标普全球将其长期评级由AA下调至AA-、展望负面）、AMD <span class="down">-5.80%</span>、ARM跌超5%、台积电<span class="down">-3.06%</span>、Coherent <span class="down">-12.62%</span>、Lumentum <span class="down">-8.12%</span>、Anthropic <span class="down">-7.17%</span>、闪迪<span class="down">-6%</span>、SK海力士/西部数据/阿斯麦跌超4%。防御方向逆势：雪佛龙<span class="up">+1.96%</span>、好市多<span class="up">+1.66%</span>、Meta<span class="up">+1.32%</span>、亚马逊<span class="up">+1.19%</span>。<strong>纳斯达克中国金龙指数 <span class="up">+1.24%</span></strong>，富时A50期指 <span class="up">+0.24%</span>。商品：<strong>国际油价涨超3%</strong>（美军在阿曼湾打击一艘试图突破封锁的商船；也门胡塞武装袭击沙特阿美利雅得设施、奥斯曼尼亚天然气厂与吉赞港），<strong>金价走弱</strong>。汇率：人民币报6.7108，小幅贬值。<strong>港股（12/22）</strong>：恒指<span class="up">+0.07%</span>报22230.68、恒生科技<span class="down">-2.66%</span>报3545.74、国企指数<span class="down">-0.30%</span>，四大行走强、光通信/HBM/半导体深度调整，南向净卖出超14亿港元。</p>
+<p><strong>12/22 A股盘面要点（复盘）</strong>：① <strong>AI硬件链全面重挫</strong>：新易盛<span class="down">-11.06%</span>（成交169亿）、源杰科技<span class="down">-11.71%</span>、天孚通信<span class="down">-10.15%</span>、中际旭创<span class="down">-9.91%</span>、深南电路<span class="down">-10%</span>、电科芯片<span class="down">-10.01%</span>、沪电股份/东山精密/长鑫科技大跌；② <strong>前日主线一日退潮</strong>：格尔软件<span class="down">-10%</span>、神州信息<span class="down">-9.97%</span>、二六三<span class="down">-9.96%</span>、电科数字<span class="down">-10%</span>、东信和平跌停，网络安全/量子科技/信创集体回吐；③ <strong>大消费逆势走强</strong>：来伊份2连板、良品铺子/安记食品/日辰股份涨停，皇台酒业<span class="up">+7.48%</span>、泸州老窖<span class="up">+4.41%</span>、贵州茅台<span class="up">+1.94%</span>；④ <strong>红利与资源护盘</strong>：中信银行<span class="up">+3.28%</span>、上海银行<span class="up">+2.64%</span>、沪农商行<span class="up">+2.26%</span>、宁波银行<span class="up">+2.08%</span>，中国石油<span class="up">+2.28%</span>、广汇能源<span class="up">+2.28%</span>、大庆华科涨停，中煤能源<span class="up">+1.86%</span>、中国神华<span class="up">+1.85%</span>；⑤ <strong>机器人/海南/华为算力局部活跃</strong>：粤宏远A 4连板、凯撒旅业3连板、荣联科技3天2板、北方稀土获净买入超5亿；⑥ <strong>高位连板股退潮</strong>：国光电器（最高标）尾盘跌停、西安饮食跌停、首开股份跌停，连板晋级率降至22.22%。</p>
+<h3>1.4 核心政策与资金面新闻摘要（5条）</h3>
+<p>1. <strong>美国国会通过《2026年出口管制现代化法案》，中方强硬回应"必将坚决反制"；标普下调英伟达评级至AA-。</strong> 美东时间12月21日，美国众议院以 <strong>331票赞成、0票反对</strong> 通过《2026年出口管制现代化法案》（S.6088），整合MATCH Act、AI OVERWATCH Act、Chip Security Act，强化对先进半导体设备及维保、先进算力芯片、境外算力访问的管制，法案已送交总统签署。<strong>商务部</strong>12/22回应：美方泛化"国家安全"、违背市场规律、严重冲击全球产供链稳定，"如美方一意孤行，中方必将坚决采取措施予以反制"；<strong>中国半导体行业协会</strong>同日声明，恳请政府采取必要反制、对推动单边限制的境外机构实施精准制裁、重新审定美国半导体产品进口关税。<strong>标普全球</strong>将英伟达长期评级由AA下调至AA-、展望负面。<strong>解读</strong>：法案把管制延伸至设备维保/软件升级/盟友协同，短期抬升海外设备与算力供给不确定性，直接压制光模块、PCB、存储、半导体设备等海外算力链；中期强化半导体设备/EDA/国产算力的自主可控逻辑（国泰海通、国海证券观点），但<strong>在冲击落地当日市场先以抛售定价</strong>。</p>
+<p>2. <strong>八部门联合印发《关于完善民营企业参与国家重大项目建设长效机制的实施方案》。</strong> 国家发改委、科技部、工信部等八部门12/22印发方案，围绕"投资能进入、运营可持续、权益有保障"，明确鼓励民企参与"沙戈荒"新能源基地、跨省跨区直流输电通道、"六张网"等领域重大项目，推动深度参与新兴产业和未来产业，<strong>支持民企牵头承担量子科技、人工智能、集成电路、具身智能等国家重大技术攻关任务</strong>，完善重大项目信息分类分级发布机制、支持民企主动发起重大项目。<strong>解读</strong>：这是中央经济工作会议"激发民间投资活力"的落地文件，对<strong>具身智能/机器人、量子科技、集成电路、新能源</strong>构成中期制度性利好；但12/22当天市场风险偏好被外部冲击压制，政策利好未即时反映（机器人概念局部活跃：粤宏远A 4连板、圣龙股份/铭利达涨停）。</p>
+<p>3. <strong>商务部部署2027年商务工作"推动消费扩容提质"，大消费逆势领涨；创新药CAR-T纳入医保支付。</strong> 12/20商务部会议提出优化消费品以旧换新政策、实施零售业创新提升工程、加快培育银发经济/体验消费/文旅康养/家政服务等消费增长点；中金公司12/22指出扩内需定调下食品饮料"资金面、政策面、基本面三重底部支撑"，大众食品调整接近尾声、休闲零食高景气延续；德邦/爱建证券亦看好白酒周期底部与头部酒企分红。<strong>12/22食品饮料<span class="up">+1.70%</span>（零食<span class="up">+3.72%</span>、白酒<span class="up">+2.01%</span>）、来伊份2连板、良品铺子/安记食品/日辰股份涨停</strong>。此外国家医保局将CAR-T细胞治疗相关多项医疗服务价格项目纳入医保支付范围。<strong>解读</strong>：消费走强本质是"缩量存量博弈+外部冲击"下的<strong>避险与超跌反弹</strong>，中期资金（食品饮料d5-30.90/d10-56.33/d20-20.00亿）仍为净流出，需后续动销数据验证，不宜按趋势行情追高。</p>
+<p>4. <strong>OpenAI发布Voyager计划与GPT-Ada，称软件优化可使同等推理流量硬件投入最低降至2800万美元（<span class="down">-72%</span>），"硬件通缩"担忧再起；10年期美债收益率重上5%。</strong> 据公开信息，OpenAI旗下GPT-Ada正式亮相，在同等推理流量测试中，用GPT-Ada重写软件栈可将硬件投入从1亿美元压至最低2800万美元；同时推出Voyager计划。市场将此解读为AI资本开支强度可能被重新定价，叠加伦敦证券交易所集团关于超大规模云厂商自由现金流可能由2025年盈余2090亿美元转为2027年亏损1890亿美元的研究、集邦咨询下调2027年DRAM/NAND需求预期、摩根大通/摩根士丹利减持中际旭创H股、"大空头"伯里清仓英伟达看涨期权等，<strong>AI算力链估值锚从"景气度信仰"转向"现金流验证"</strong>。宏观端美联储点阵图指向2027年仍有加息空间、10年期美债收益率重新突破5%，压制全球高估值成长。<strong>解读</strong>：这是光模块/CPO/PCB/存储杀跌的"第二重压力"，与出口管制法案形成共振；但国内机构（国海、摩根士丹利基金等）认为国产算力/半导体设备/自主可控的中期逻辑未变，<strong>需等筹码与情绪消化后再介入</strong>。</p>
+<p>5. <strong>央行净回笼1490亿但资金面转宽（DR001降至1.25%），12/23在港发行600亿央票；两融余额小幅回落85.57亿。</strong> 央行12/22开展2470亿元隔夜逆回购（利率1.25%），当日3960亿元到期、<strong>净回笼1490亿元</strong>，但银行间资金面仍转宽：DR001下行超4bp至1.25%附近、DR007降超5bp至1.29%下方，30年期国债期货主力涨0.36%。央行12/23在香港金管局债务工具中央结算系统招标发行两期央票合计600亿元（6个月期400亿、1年期200亿）。两融余额20717.78亿（-85.57亿），融资余额20492.18亿。<strong>解读</strong>：年末流动性总体平稳偏宽，是沪深300ETF尾盘放量承接、上证守住3600的资金基础；但<strong>降准降息等总量宽松尚未落地</strong>，叠加海外利率上行，A股估值扩张空间受限，短期仍是结构性行情。</p>
+<hr>
+<h2>二、热门板块分析</h2>
+<blockquote>口径说明：以下排名采用东方财富妙想"申万一级行业·流通市值加权平均"口径（30个行业有效，综合行业未返回），<strong>8涨22跌</strong>；概念/二级行业采用东方财富妙想概念口径。不同数据源存在0.1~0.5pct差异（如上证-0.58% vs 媒体-0.59%、成交1.44万亿 vs 1.4432万亿），<strong>方向与涨跌结构一致</strong>。</blockquote>
+<h3>2.1 涨幅前五板块（12月22日）</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>排名</th><th>板块</th><th>涨幅</th><th>成交额</th><th>主力资金(d1)</th><th>领涨龙头（12/22）</th><th>上涨驱动分析</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><strong>食品饮料</strong></td><td><strong><span class="up">+1.70%</span></strong></td><td>338.27亿</td><td><strong>+10.46亿（全行业第一）</strong></td><td><strong>来伊份<span class="up">+10.01%</span>（2连板）</strong>、<strong>良品铺子<span class="up">+9.99%</span></strong>、<strong>安记食品<span class="up">+9.99%</span></strong>、<strong>日辰股份<span class="up">+9.99%</span></strong> 涨停，皇台酒业<span class="up">+7.48%</span>、泸州老窖<span class="up">+4.41%</span>、迎驾贡酒<span class="up">+3.87%</span>、酒鬼酒<span class="up">+3.38%</span>、山西汾酒<span class="up">+2.36%</span>、贵州茅台<span class="up">+1.94%</span>；细分 <strong>零食<span class="up">+3.72%</span>、休闲食品<span class="up">+2.45%</span>、白酒<span class="up">+2.01%</span>、乳业<span class="up">+1.14%</span>、调味发酵品<span class="up">+1.14%</span></strong></td><td>① <strong>政策催化</strong>：商务部12/20部署2027年商务工作，推动消费扩容提质、优化以旧换新、零售业创新提升、培育银发经济/文旅康养；② <strong>机构定调"三重底"</strong>：中金认为食饮叠加资金面/政策面/基本面三重底部支撑、大众食品调整接近尾声，德邦/爱建看好白酒周期与估值底部、头部酒企提分红；③ <strong>避险承接</strong>：科技成长杀跌、风险偏好回落，资金转向低估值、现金流稳定的消费防御；④ 四季度ETF增量近半流向沪深300，为消费权重带来被动配置。<strong>风险</strong>：d5-30.90/d10-56.33/d20-20.00亿中期仍净流出，<strong>属超跌反弹+防御脉冲</strong>，连板仅2板、缺乏人气抱团品种</td></tr>
+    <tr><td>2</td><td><strong>石油石化</strong></td><td><strong><span class="up">+1.53%</span></strong></td><td>73.13亿</td><td>-0.89亿</td><td><strong>大庆华科<span class="up">+10.02%</span></strong> 涨停，<strong>中国石油<span class="up">+2.28%</span>、广汇能源<span class="up">+2.28%</span></strong>、中国海油<span class="up">+1.68%</span>、中国石化<span class="up">+0.52%</span></td><td>① <strong>地缘催化油价</strong>：美军12/22在阿曼湾打击一艘试图突破对伊封锁的商船；也门胡塞武装袭击沙特阿美利雅得设施、奥斯曼尼亚天然气厂与吉赞港，<strong>国际油价涨超3%</strong>；② <strong>低估值高股息防御</strong>：石油石化是红利资产中股息率与现金流稳定性较高的方向；③ <strong>量能极小（73.13亿）+资金d1-0.89亿未跟</strong>，属"价格涨、资金不认"的避险性抬升，四窗口 -0.89/-2.78/-12.47/-22.72亿全负，持续性取决于油价与地缘演绎</td></tr>
+    <tr><td>3</td><td><strong>银行</strong></td><td><strong><span class="up">+1.48%</span></strong></td><td>296.03亿</td><td><strong>+8.62亿（第二）</strong></td><td><strong>中信银行<span class="up">+3.28%</span></strong>、<strong>上海银行<span class="up">+2.64%</span></strong>、<strong>沪农商行<span class="up">+2.26%</span></strong>、<strong>宁波银行<span class="up">+2.08%</span></strong>、<strong>齐鲁银行<span class="up">+2.06%</span></strong>，兴业银行、农业银行、交通银行同步走强</td><td>① <strong>LPR连续19个月不变</strong>（1年期3.00%、5年期以上3.50%），银行息差压力预期缓和；② <strong>红利防御+年末资金回流</strong>：科技赛道调整、中证红利<span class="up">+0.65%</span>，银行AH优选涨1.44%居ETF涨幅首；③ 12月以来银行金融债发行提速（51只，12只票面利率≤1.50%），中金认为"基本面与资金面双稳的安全资产"具配置价值；④ 港股通红利低波股息率6.33%、与10年国债利差约482BP。<strong>风险</strong>：d5-15.10/d10-87.11/d20-174.05亿，中期仍是净流出，<strong>属防御脉冲、非趋势反转</strong></td></tr>
+    <tr><td>4</td><td><strong>煤炭</strong></td><td><strong><span class="up">+1.28%</span></strong></td><td>78.34亿</td><td>-2.66亿</td><td><strong>中煤能源<span class="up">+1.86%</span></strong>、<strong>中国神华<span class="up">+1.85%</span></strong>、<strong>兖矿能源<span class="up">+1.78%</span></strong>、<strong>陕西煤业<span class="up">+1.77%</span></strong>（仅平煤股份<span class="down">-0.53%</span>）</td><td>① 高股息红利避险：与银行同步，是"科技杀跌—红利承接"跷跷板的一端；② 冬季用煤旺季+煤价企稳预期；③ <strong>成交仅78.34亿、资金d1-2.66亿</strong>，四窗口 -2.66/-7.40/-6.80/-21.14亿全负——<strong>价涨而资金未至，纯粹是缩量防御性抬升</strong>，不宜按进攻仓位对待</td></tr>
+    <tr><td>5</td><td><strong>交通运输</strong></td><td><strong><span class="up">+0.84%</span></strong></td><td>182.18亿</td><td><strong>+1.65亿</strong></td><td><strong>中远海控<span class="up">+2.44%</span></strong>、<strong>顺丰控股<span class="up">+2.14%</span></strong>、<strong>招商轮船<span class="up">+1.87%</span></strong>、中远海能<span class="up">+1.33%</span>、京沪高铁<span class="up">+1.32%</span>；细分 <strong>航运港口<span class="up">+1.26%</span></strong></td><td>① 地缘扰动（霍尔木兹/红海航运风险）叠加<strong>国际油价涨超3%</strong>，油运/集运运价预期抬升；② 高股息防御属性（铁路、高速公路、港口现金流稳定）；③ 资金d1+1.65亿小幅转正，但 d5-3.40/d10-22.75/d20-30.63亿，中期仍为净流出，<strong>只作防御配置、不作主攻</strong></td></tr>
+  </tbody>
+</table></div>
+<blockquote><strong>其余收红行业（30行业口径）</strong>——家用电器 +0.26%（270.98亿；d1-8.32亿）、公用事业 +0.23%（268.91亿；d1-6.33亿）、农林牧渔 +0.04%（187.53亿；d1+1.11亿，神农种业+3.48%）。</blockquote>
+<blockquote><strong>概念板块涨幅（东财妙想概念口径）</strong>：零食+3.72%、休闲食品+2.45%、白酒+2.01%、食品饮料+1.70%、银行+1.48%、乳业+1.14%、调味发酵品+1.14%、航运港口+1.26%、稀土永磁+0.79%。</blockquote>
+<h3>2.2 跌幅前五板块（12月22日）</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>排名</th><th>板块</th><th>跌幅</th><th>成交额</th><th>主力资金(d1)</th><th>领跌个股（12/22）</th><th>回调原因</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><strong>通信</strong></td><td><strong><span class="down">-5.06%</span></strong></td><td>1132.00亿</td><td><strong>-140.33亿（第二）</strong></td><td><strong>新易盛<span class="down">-11.06%</span></strong>（成交169亿、净卖出超26亿居首）、<strong>源杰科技<span class="down">-11.71%</span></strong>、<strong>天孚通信<span class="down">-10.15%</span></strong>、<strong>中际旭创<span class="down">-9.91%</span></strong>，东信和平、汇源通信跌停，楚天龙、联讯仪器、德科立、太辰光跌超5%；细分 <strong>通信设备<span class="down">-7.22%</span></strong>、通信服务<span class="down">-0.64%</span></td><td>① <strong>出口管制法案落地</strong>：MATCH条款将管制延伸至设备维保/软件升级/盟友协同，海外算力链首当其冲；② <strong>"硬件通缩"叙事</strong>：OpenAI GPT-Ada称软件优化可把同等推理硬件投入压降72%；③ <strong>筹码与估值</strong>：摩根大通/摩根士丹利减持中际旭创H股、伯里清仓英伟达看涨期权、集邦下调2027存储需求，AI资本开支回报遭重新定价；④ 财联社：<strong>华为产业链板块净流出超231亿</strong>，芯片产业链、5G概念流出居前。<strong>d1-140.33/d5-102.66/d10-80.05/d20-160.33亿四窗口全负</strong></td></tr>
+    <tr><td>2</td><td><strong>电子</strong></td><td><strong><span class="down">-4.19%</span></strong></td><td>3280.25亿</td><td><strong>-274.81亿（全市场第一）</strong></td><td><strong>深南电路<span class="down">-10%</span></strong>、<strong>电科芯片<span class="down">-10.01%</span></strong> 跌停，沪电股份、东山精密、长鑫科技大跌；细分 <strong>元件<span class="down">-7.15%</span>、PCB<span class="down">-4.90%</span>、电子化学品<span class="down">-4.62%</span>、半导体<span class="down">-4.17%</span>、光学光电子<span class="down">-2.73%</span>、玻纤制造<span class="down">-3.82%</span></strong></td><td>① 与通信同源：出口管制+海外AI硬件重挫（费半<span class="down">-4.57%</span>、英伟达<span class="down">-4.60%</span>）传导；② 存储涨价成本上行压制下游（IDC预计2026年全球智能手机出货11.2亿部、同比<span class="down">-12.9%</span>）；③ 前一日刚反弹的算力/PCB筹码集中出逃，融资与机构减仓压力；④ <strong>四窗口 -274.81/-288.21/-305.70/-332.79亿全负，为当前最弱中期资金方向</strong></td></tr>
+    <tr><td>3</td><td><strong>计算机</strong></td><td><strong><span class="down">-1.85%</span></strong></td><td>1564.99亿</td><td><strong>-61.06亿（第三）</strong></td><td><strong>格尔软件<span class="down">-10%</span></strong>、<strong>电科数字<span class="down">-10%</span></strong>、<strong>神州信息<span class="down">-9.97%</span></strong>、<strong>二六三<span class="down">-9.96%</span></strong> 跌停，浙大网新、飞天诚信、常山北明、拓维信息、卡莱特跌幅居前；细分 <strong>软件开发<span class="down">-1.38%</span>、网络安全<span class="down">-2.01%</span>、量子科技<span class="down">-2.45%</span></strong></td><td>① <strong>前日主线一日退潮</strong>：12/21计算机获主力+105.56亿（全市场第一）、软件开发<span class="up">+6.45%</span>，12/22转为净流出61亿，<strong>"一日游"兑现</strong>；② 多只网安/量子概念股发布澄清公告与风险提示，短线资金撤离；③ 高位股退潮（国光电器跌停）拖累题材情绪；④ 四窗口 -61.06/-39.06/-219.68/-196.03亿全负，<strong>中期资金从未确认</strong></td></tr>
+    <tr><td>4</td><td><strong>传媒</strong></td><td><strong><span class="down">-1.46%</span></strong></td><td>366.12亿</td><td><strong>-23.94亿</strong></td><td>蓝色光标<span class="down">-2.70%</span>、昆仑万维<span class="down">-2.40%</span>、芒果超媒<span class="down">-2.30%</span>、光线传媒<span class="down">-1.26%</span>，仅分众传媒<span class="up">+0.89%</span></td><td>① 12/21传媒<span class="up">+3.72%</span>（广告营销<span class="up">+4.36%</span>、影视院线<span class="up">+4.70%</span>）后获利回吐，AI应用交易退潮；② 缺乏独立催化，跟随计算机/软件情绪回落；③ 四窗口 -23.94/-29.38/-52.20/-125.32亿全负</td></tr>
+    <tr><td>5</td><td><strong>建筑材料</strong></td><td><strong><span class="down">-1.46%</span></strong></td><td>92.54亿</td><td><strong>-7.17亿</strong></td><td><strong>中国巨石<span class="down">-3.78%</span></strong>、北新建材<span class="down">-0.37%</span>，海螺水泥<span class="up">+0.22%</span>、东方雨虹<span class="up">+0.49%</span>；<strong>玻纤制造<span class="down">-3.82%</span></strong></td><td>① 玻纤是PCB/覆铜板上游，AI硬件链杀跌直接传导（中国巨石/玻纤制造）；② 地产链基本面仍弱，水泥/玻璃仅权重护盘；③ 四窗口 -7.17/-13.96/-18.71/-31.02亿全负</td></tr>
+  </tbody>
+</table></div>
+<blockquote><strong>其余下跌行业</strong>：轻工制造-1.27%、社会服务-1.19%、机械设备-1.15%、环保-1.15%、纺织服饰-1.13%、美容护理-1.08%、电力设备-1.05%、国防军工-1.00%、商贸零售-0.75%、基础化工-0.68%、医药生物-0.66%、钢铁-0.60%、建筑装饰-0.32%、有色金属-0.25%、非银金融-0.12%、汽车-0.10%、房地产-0.10%。</blockquote>
+<blockquote><strong>概念板块跌幅（东财妙想概念口径）</strong>：通信设备-7.22%、元件-7.15%、CPO-5.82%、PCB-4.90%、电子化学品-4.62%、半导体-4.17%、玻纤制造-3.82%、光学光电子-2.73%、量子科技-2.45%、网络安全-2.01%、人形机器人-1.00%。</blockquote>
+<h3>2.3 板块格局小结</h3>
+<ul>
+<li><strong>当日最强主线（防御/红利）</strong>：<strong>食品饮料（国内消费政策+三重底）> 石油石化（中东地缘+油价）> 银行（LPR不变+红利）> 煤炭 > 交通运输</strong>。共同特征是"低估值+高股息+低波动"，本质是<strong>外部冲击下风险偏好回落的避险再平衡</strong>；其中只有食品饮料（+10.46亿）与银行（+8.62亿）获实质资金流入，石油石化/煤炭/交运资金量级很小（-0.89/-2.66/+1.65亿），<strong>定性为"防御性脉冲"，不构成新主线</strong>。</li>
+<li><strong>中期资金确认（三窗口及以上为正）</strong>：仅 <strong>汽车（d1+0.81 / d10+34.15 / d20+11.46亿）</strong>、<strong>有色金属（d1+0.05 / d20+10.48亿）</strong>；<strong>机械设备d20+40.44亿为全市场第一</strong>，但d1-29.62/d5-50.91/d10-12.73亿，中期底仓在、短期被错杀。<strong>美容护理四窗口全正（+1.66/+7.71/+18.70/+47.19亿）但成交仅29.30亿、流动性最小导致指标失真，降权。</strong></li>
+<li><strong>"一日游"与中期失血方向</strong>：<strong>电子（d1-274.81 vs d5-288.21/d10-305.70/d20-332.79）、通信（-140.33/-102.66/-80.05/-160.33）、计算机（-61.06/-39.06/-219.68/-196.03）、传媒（-23.94/-29.38/-52.20/-125.32）、医药生物（-23.84/-29.33/-104.77/-147.96）、非银（-13.52/-42.63/-68.54/-61.90）、家电（-8.32/-9.63/-59.13/-94.24）、军工（-7.75/-15.38/-48.46/-63.87）</strong>——四窗口全负。</li>
+<li><strong>明显回避</strong>：电子/通信/计算机/传媒的"海外算力+AI应用+网安"分支（外部冲击未消、筹码未消化），以及煤炭/石油石化（价涨资金不认、仅防御脉冲）。</li>
+<li><strong>结构结论</strong>：<strong>"红利消费守底仓（银行/食饮）+ 机器人/汽车零部件/机械做进攻（资金仍在正区间或20日全市场第一）+ 军工/通信算力等外部冲击消化后再评估"</strong>，是当前风险收益比最清晰的组合。</li>
+</ul>
+<hr>
+<h2>三、资金动向分析</h2>
+<blockquote>数据口径：东方财富妙想 · 申万一级30个行业 · 主力净流入（亿元），区间为截至2026-12-22的近20个交易日（2026-11-25至2026-12-22），四窗口按"最近n日"降序切片重算。<strong>校验锚点</strong>：行业口径d1合计 <strong>-625.64亿</strong> vs 妙想沪深A股板块口径 <strong>-622.85亿</strong>，方向与量级一致；电子-274.81亿、通信-140.33亿、计算机-61.06亿与财联社（华为产业链流出超231亿、芯片产业链流出居前、新易盛净卖出超26亿居首）相互印证。</blockquote>
+<h3>3.1 四窗口全景（亿元）</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>行业</th><th>今日(d1)</th><th>近一周(d5)</th><th>近半月(d10)</th><th>近一月(d20)</th></tr></thead>
+  <tbody>
+    <tr><td>食品饮料</td><td><strong>+10.46</strong></td><td>-30.90</td><td>-56.33</td><td>-20.00</td></tr>
+    <tr><td>银行</td><td><strong>+8.62</strong></td><td>-15.10</td><td>-87.11</td><td>-174.05</td></tr>
+    <tr><td>房地产</td><td><strong>+1.98</strong></td><td>-4.84</td><td>-17.90</td><td>+1.36</td></tr>
+    <tr><td>美容护理</td><td><strong>+1.66</strong></td><td><strong>+7.71</strong></td><td><strong>+18.70</strong></td><td><strong>+47.19</strong></td></tr>
+    <tr><td>交通运输</td><td><strong>+1.65</strong></td><td>-3.40</td><td>-22.75</td><td>-30.63</td></tr>
+    <tr><td>农林牧渔</td><td><strong>+1.11</strong></td><td>-20.36</td><td>-51.55</td><td>-53.84</td></tr>
+    <tr><td>汽车</td><td><strong>+0.81</strong></td><td>-13.82</td><td><strong>+34.15</strong></td><td><strong>+11.46</strong></td></tr>
+    <tr><td>有色金属</td><td><strong>+0.05</strong></td><td>-14.12</td><td>-58.16</td><td><strong>+10.48</strong></td></tr>
+    <tr><td>石油石化</td><td>-0.89</td><td>-2.78</td><td>-12.47</td><td>-22.72</td></tr>
+    <tr><td>钢铁</td><td>-1.31</td><td>-3.83</td><td>-8.03</td><td>-5.70</td></tr>
+    <tr><td>纺织服饰</td><td>-1.34</td><td>-5.08</td><td>-2.54</td><td>-9.69</td></tr>
+    <tr><td>商贸零售</td><td>-2.26</td><td>-9.00</td><td>-15.83</td><td>-12.27</td></tr>
+    <tr><td>煤炭</td><td>-2.66</td><td>-7.40</td><td>-6.80</td><td>-21.14</td></tr>
+    <tr><td>轻工制造</td><td>-2.69</td><td><strong>+2.89</strong></td><td>-1.30</td><td>-13.43</td></tr>
+    <tr><td>建筑装饰</td><td>-2.81</td><td>-8.15</td><td>-5.00</td><td>+3.83</td></tr>
+    <tr><td>环保</td><td>-3.75</td><td>-9.20</td><td>-13.62</td><td>-17.04</td></tr>
+    <tr><td>社会服务</td><td>-6.15</td><td>-10.25</td><td>-12.66</td><td>-17.88</td></tr>
+    <tr><td>公用事业</td><td>-6.33</td><td>-20.21</td><td>-11.71</td><td>-25.93</td></tr>
+    <tr><td>建筑材料</td><td>-7.17</td><td>-13.96</td><td>-18.71</td><td>-31.02</td></tr>
+    <tr><td>国防军工</td><td>-7.75</td><td>-15.38</td><td>-48.46</td><td>-63.87</td></tr>
+    <tr><td>家用电器</td><td>-8.32</td><td>-9.63</td><td>-59.13</td><td>-94.24</td></tr>
+    <tr><td>非银金融</td><td>-13.52</td><td>-42.63</td><td>-68.54</td><td>-61.90</td></tr>
+    <tr><td>电力设备</td><td>-15.27</td><td>-39.65</td><td>+3.95</td><td>-129.09</td></tr>
+    <tr><td>基础化工</td><td>-16.16</td><td>-34.93</td><td>-55.76</td><td>-88.44</td></tr>
+    <tr><td>医药生物</td><td>-23.84</td><td>-29.33</td><td>-104.77</td><td>-147.96</td></tr>
+    <tr><td>传媒</td><td>-23.94</td><td>-29.38</td><td>-52.20</td><td>-125.32</td></tr>
+    <tr><td>机械设备</td><td>-29.62</td><td>-50.91</td><td>-12.73</td><td><strong>+40.44</strong></td></tr>
+    <tr><td>计算机</td><td>-61.06</td><td>-39.06</td><td>-219.68</td><td>-196.03</td></tr>
+    <tr><td>通信</td><td>-140.33</td><td>-102.66</td><td>-80.05</td><td>-160.33</td></tr>
+    <tr><td>电子</td><td><strong>-274.81</strong></td><td><strong>-288.21</strong></td><td><strong>-305.70</strong></td><td><strong>-332.79</strong></td></tr>
+  </tbody>
+</table></div>
+<h3>3.2 今日（12月22日）：8正/22负，合计 -625.64亿</h3>
+<ul>
+<li><strong>净流入（8个）</strong>：食品饮料+10.46、银行+8.62、房地产+1.98、美容护理+1.66、交通运输+1.65、农林牧渔+1.11、汽车+0.81、有色金属+0.05（后5个均在2亿以内，量级极小）。</li>
+<li><strong>净流出（22个）</strong>：<strong>电子-274.81、通信-140.33、计算机-61.06、机械设备-29.62、传媒-23.94、医药生物-23.84、基础化工-16.16、电力设备-15.27、非银金融-13.52、家用电器-8.32、国防军工-7.75、建筑材料-7.17</strong>，其后公用事业-6.33、社会服务-6.15、环保-3.75、建筑装饰-2.81、轻工制造-2.69、煤炭-2.66、商贸零售-2.26、纺织服饰-1.34、钢铁-1.31、石油石化-0.89。</li>
+<li>结构：<strong>电子+通信+计算机三行业流出合计 -476.20亿，占全市场净流出的76%</strong>；流入端集中在消费与红利（食饮+银行+地产+交运合计+22.71亿），<strong>防御特征极致</strong>。</li>
+</ul>
+<h3>3.3 近一周（5日）：2正/28负，合计 -863.57亿</h3>
+<ul>
+<li>净流入：美容护理+7.71、轻工制造+2.89（均为小成交行业，参考意义有限）。</li>
+<li>净流出前五：<strong>电子-288.21、通信-102.66、机械设备-50.91、非银金融-42.63、电力设备-39.65</strong>；其后计算机-39.06、基础化工-34.93、食品饮料-30.90、传媒-29.38、医药生物-29.33。</li>
+<li>含义：<strong>一周维度没有任何一个主流进攻方向资金净流入</strong>，科技与高端制造同步失血，市场处于"减仓—避险"阶段。</li>
+</ul>
+<h3>3.4 近半月（10日）：3正/27负，合计 -1352.69亿</h3>
+<ul>
+<li>净流入：<strong>汽车+34.15</strong>、美容护理+18.70、电力设备+3.95。</li>
+<li>净流出前五：<strong>电子-305.70、计算机-219.68、医药生物-104.77、银行-87.11、通信-80.05</strong>；其后非银-68.54、家电-59.13、有色-58.16、食饮-56.33、基础化工-55.76。</li>
+<li>含义：<strong>汽车是半月维度唯一大额净流入的进攻行业（+34.15亿）</strong>，配合12/22汽车板块仅<span class="down">-0.10%</span>、四窗口8正中的第7位，<strong>汽车零部件是当前中期资金最完整的成长方向</strong>。</li>
+</ul>
+<h3>3.5 近一月（20日）：6正/24负，合计 -1740.55亿</h3>
+<ul>
+<li>净流入：<strong>美容护理+47.19（成交最小、失真）、机械设备+40.44、汽车+11.46、有色金属+10.48、建筑装饰+3.83、房地产+1.36</strong>。</li>
+<li>净流出前五：<strong>电子-332.79、计算机-196.03、银行-174.05、通信-160.33、医药生物-147.96</strong>；其后电力设备-129.09、传媒-125.32、家电-94.24、基础化工-88.44、军工-63.87。</li>
+<li>含义：<strong>机械设备20日+40.44亿为全市场第一</strong>，但12/22单日-29.62亿、5日-50.91亿，属于"中期有底仓、短期被情绪错杀"；<strong>电子20日-332.79亿、四窗口全负，是中期最确定被减持的方向</strong>。</li>
+</ul>
+<h3>3.6 资金结论</h3>
+<p>1. <strong>今日资金只有一个方向：避险</strong>——食品饮料/银行/地产/交运/农林牧渔/有色/汽车合计净流入不超过25亿，而电子+通信单日净流出415亿，<strong>量级完全不对等，说明撤出的资金并未等量回补，而是转为观望（或经ETF被动承接）</strong>。</p>
+<p>2. <strong>中期（10日/20日）资金只认两个方向</strong>：<strong>汽车（d10+34.15、d20+11.46）</strong> 与 <strong>机械设备（d20+40.44，但短期失血）</strong>；其余全部为净流出。</p>
+<p>3. <strong>防御方向资金持续性不足</strong>：银行d1+8.62但d10-87.11、d20-174.05；食饮d1+10.46但d5-30.90、d10-56.33；煤炭/石油d1也为负——<strong>红利只能作底仓，不能作进攻</strong>。</p>
+<p>4. <strong>减仓最坚决</strong>：<strong>电子、通信、计算机、传媒、医药</strong>五行业 d1/d5/d10/d20 全部为负，趋势性流出尚未结束；<strong>在出现"d1转正且连续2日为正"之前，任何科技反弹都按超跌反抽处理</strong>。</p>
+<hr>
+<h2>四、技术形态潜力股（量化筛选结果）</h2>
+<p><strong>筛选方法</strong>：历史流动性池合并（pool_1222 700只 + pool_1221 + pool_1218 去重后按成交额取前700 → 实际合并633只）→ 逐只拉取日K（100根）→ <strong>硬校验 `arr[-1]['day'] == 2026-12-22`</strong> → 计算 MA5/MA10/MA20/MA60、MACD（严格 DIF=EMA12−EMA26、DEA=EMA9(DIF)、柱=2×(DIF−DEA)）、KDJ(9,3,3)、量比（当日量/前5日均量）。</p>
+<p><strong>硬条件</strong>：① 收盘 > MA5 > MA20（站上5日/20日均线）；② 量比 0.9–2.6（温和放量或缩量整理）；③ MACD：DIF>DEA 且 红柱放大 且 柱>0；④ KDJ：K>D 且 K<88 且 J>K（金叉或转强）；⑤ 当日涨幅 <span class="down">-3%</span> ~ <span class="up">+7.5%</span>（不追涨停）。</p>
+<p><strong>结果</strong>：<strong>51条通过 / 628只有效样本 = 8.1%</strong>（12/21为58/629=9.2%；通过率回落与12/22普跌、4402股下跌一致）。</p>
+<p><strong>二次风控</strong>：① 剔除「距MA20 > 12%」的追高标的（如002472双环传动<span class="up">+22.0%</span>、300454深信服<span class="up">+16.4%</span>、003021兆威机电<span class="up">+22.3%</span>、000888峨眉山A<span class="up">+36.0%</span>、603051鹿山新材<span class="up">+31.7%</span>、688489三未信安<span class="up">+35.8%</span>、300461田中精机<span class="up">+27.0%</span>等），<strong>避免在放量下跌日接高位加速股</strong>；② 剔除「所属行业四窗口全负且今日大幅流出」的方向（电子/计算机/军工/医药多数落选）；③ <strong>优先保留行业资金为正、或中期资金（d10/d20）为正的标的</strong>：银行（d1+8.62亿）、农林牧渔（d1+1.11亿）、汽车（d1+0.81/d10+34.15/d20+11.46亿）、机械设备（d20+40.44亿），以及军工中距MA20<12%、走势独立的少量标的。名单按"综合评分 + 行业资金确认 + 距MA20<12%"取前五：</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>#</th><th>代码</th><th>名称</th><th>12/22收盘</th><th>当日</th><th>量比</th><th>距MA20</th><th>距60日高</th><th>MACD(DIF/DEA/柱)</th><th>KDJ(K/D/J)</th><th>入选理由</th><th>建议入场区间</th><th>止损位</th><th>两周目标涨幅</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>600036</td><td><strong>招商银行</strong></td><td>42.93</td><td><span class="up">+0.96%</span></td><td>0.97</td><td><span class="up">+1.05%</span></td><td><span class="down">-2.43%</span></td><td>-0.017 / -0.050 / 0.066（红柱较前值0.002显著放大，零轴下方金叉）</td><td>66.3 / 59.4 / 80.2</td><td><strong>综合评分9分（全场最高）</strong>；银行龙头、高股息；<strong>所属银行12/22主力+8.62亿（全市场第二）、板块<span class="up">+1.48%</span></strong>；LPR连续19个月不变缓解息差压力，中金"安全资产"；<strong>MA5(42.52)/MA10(42.53)/MA20(42.48)/MA60(42.47)四线完全粘合后向上</strong>，收盘42.93站上粘合区<span class="up">+1.05%</span>；量比0.97缩量上行（抛压轻）；<strong>距60日高44.00仅<span class="down">-2.43%</span>，突破在即</strong>；KDJ 66/59/80健康未超买</td><td>42.50–42.95</td><td><strong>41.30（<span class="down">-3.8%</span>，破四线粘合区42.47–42.53）</strong></td><td><strong><span class="up">+5%</span>~<span class="up">+7%</span></strong>（45.20–45.80）</td></tr>
+    <tr><td>2</td><td>600150</td><td><strong>中国船舶</strong></td><td>36.66</td><td><span class="up">+1.19%</span></td><td>1.20</td><td><span class="up">+2.39%</span></td><td><span class="down">-8.62%</span></td><td>0.306 / 0.246 / 0.120（红柱较前值0.078放大54%，零轴上方多头）</td><td>58.4 / 58.0 / 59.3</td><td><strong>综合评分8分</strong>；船舶制造龙头（军船+民船+海洋装备），沪指调整日<strong>逆势<span class="up">+1.19%</span></strong>；量比1.20温和放量；站上MA5(36.12)/MA10(36.25)/MA20(35.80)/MA60(35.82)；KDJ 58/58/59低位金叉（J未超买）、MACD零轴上方红柱放大；<strong>距60日高40.12有<span class="down">-8.62%</span>修复空间</strong>；风险：国防军工d1-7.75亿（四窗口全负），属个股强于行业的独立行情，需板块止跌配合（当日军工<span class="down">-1.00%</span>，跌幅已明显小于电子/通信）</td><td>35.90–36.60</td><td><strong>35.10（<span class="down">-4.2%</span>，破MA20 35.80/MA60 35.82集群）</strong></td><td><strong><span class="up">+8%</span>~<span class="up">+11%</span></strong>（39.60–40.50）</td></tr>
+    <tr><td>3</td><td>300189</td><td><strong>神农种业</strong></td><td>5.35</td><td><span class="up">+3.48%</span></td><td>1.55</td><td><span class="up">+5.09%</span></td><td><span class="down">-20.15%</span></td><td>0.028 / -0.008 / 0.072（红柱较前值0.054放大33%，零轴附近金叉）</td><td>55.9 / 47.8 / 72.1</td><td><strong>综合评分8分</strong>；种业/粮食安全标的（玉米、水稻种子）；<strong>所属农林牧渔d1+1.11亿（8个净流入行业之一）、板块<span class="up">+0.04%</span>抗跌</strong>；八部门民企参与国家重大项目方案支持农业科技与未来产业；<strong>量比1.55温和放量、收盘5.35站上MA5(5.20)/MA10(5.14)/MA20(5.09)</strong>；MACD零轴附近金叉红柱放大、KDJ 56/48/72低位金叉；<strong>距60日高6.70有<span class="down">-20.15%</span>修复空间</strong>；风险：<strong>换手率21.54%偏高、MA60(5.28)刚收复需站稳</strong>，属高波动主题股，仓位须小</td><td>5.15–5.35</td><td><strong>4.93（<span class="down">-7.9%</span>，破MA20 5.09及前低）</strong></td><td><strong><span class="up">+11%</span>~<span class="up">+16%</span></strong>（5.95–6.20）</td></tr>
+    <tr><td>4</td><td>300124</td><td><strong>汇川技术</strong></td><td>57.91</td><td><span class="up">+0.96%</span></td><td>1.07</td><td><span class="up">+4.51%</span></td><td><span class="down">-0.05%</span></td><td>0.857 / 0.582 / 0.551（红柱较前值0.524继续放大，零轴上方多头）</td><td>74.4 / 69.8 / 83.6</td><td><strong>综合评分7分</strong>；工控/变频器/伺服/新能源汽车电驱龙头；<strong>所属机械设备d20+40.44亿（全市场第一）</strong>，短期被情绪错杀（d1-29.62亿）；<strong>逆势<span class="up">+0.96%</span>创近60日收盘新高（距60日高57.94仅<span class="down">-0.05%</span>）</strong>；量比1.07温和放量；MACD零轴上方红柱持续放大、KDJ多头；风险：J值83.6偏高、距MA20<span class="up">+4.51%</span>，<strong>不追高、只等回踩MA5(57.35)</strong></td><td>56.80–57.80</td><td><strong>54.90（<span class="down">-5.2%</span>，破MA20 55.41）</strong></td><td><strong><span class="up">+9%</span>~<span class="up">+11%</span></strong>（63.00–64.50）</td></tr>
+    <tr><td>5</td><td>002896</td><td><strong>中大力德</strong></td><td>60.89</td><td><span class="up">+2.32%</span></td><td>1.17</td><td><span class="up">+9.28%</span></td><td><span class="down">-3.81%</span></td><td>0.868 / 0.107 / 1.522（红柱较前值1.322放大15%，零轴上方金叉）</td><td>77.4 / 72.6 / 87.2</td><td><strong>综合评分5分</strong>；机器人减速器（RV/谐波）核心标的；<strong>12/22机器人概念局部活跃（粤宏远A 4连板、圣龙股份/铭利达/锋龙股份涨停）、财联社点名"减速器"板块主力净流入居前</strong>；<strong>当日主力净流入+0.37亿（候选股中最大）</strong>；量比1.17、换手7.25%温和放量；站上MA5(59.06)/MA20(55.72)/MA60(56.52)；<strong>距60日高63.31仅<span class="down">-3.81%</span></strong>；风险：<strong>距MA20<span class="up">+9.28%</span>乖离偏大</strong>、KDJ J值87.2接近超买，须回踩后再介入</td><td>58.50–60.50</td><td><strong>55.30（<span class="down">-9.2%</span>，破MA20 55.72）</strong></td><td><strong><span class="up">+10%</span>~<span class="up">+14%</span></strong>（67.00–69.50）</td></tr>
+  </tbody>
+</table></div>
+<blockquote><strong>第4部分核心提示</strong>：以上5只全部满足"收盘>MA5>MA20、量比0.9–2.6、MACD金叉且红柱放大、KDJ金叉、距MA20<12%"五重硬条件；<strong>结构上"3只防御/中期资金正（招商银行-银行d1+8.62亿、神农种业-农林牧渔d1+1.11亿、中国船舶-逆势独立）+ 2只中期资金领先的制造（汇川技术-机械d20全市场第一、中大力德-机器人减速器资金净流入+"</strong>，在放量下跌日<strong>以防御底仓为主、进攻仓为辅</strong>。所有标的<strong>必须等回踩至入场区间下沿、且所属板块当日不再大额流出</strong>才可分批；<strong>高开>2%一律不追、涨停不追</strong>。所有价格均为 <strong>12月22日真实收盘价</strong>（腾讯/新浪日K逐只硬校验基准日，非估算）；止损位均设在MA5/MA10/MA20/MA60破位或前低处；目标涨幅为两周内技术目标，不含基本面重估与隔夜外部冲击导致的跳空风险。<strong>若12/23电子/通信再度净流出>200亿或上证跌破3580，中大力德、神农种业当日不执行、降为观察。</strong></blockquote>
+<p>></p>
+<blockquote><strong>备选观察</strong>：603305 旭升集团（13.35，+1.99%，量比1.22，<strong>创60日新高</strong>，汽车零部件/机器人轻量化，主力+0.05亿，换手4.06%，距MA20+9.76%）；688710 益诺思（78.50，-0.28%，量比1.28，CRO，主力+0.06亿，MACD低位金叉红柱放大）。</blockquote>
+<hr>
+<h2>五、个股推荐与策略（分风格配置）</h2>
+<blockquote><strong>重要声明</strong>：本节为<strong>研究推荐</strong>，用于说明不同投资风格的选股逻辑与操作纪律，<strong>不是持仓建议，不构成任何投资建议</strong>。所有价格经12/22收盘K线核验。仓位建议为组合内部权重，非个人资产占比。12/22市场"高开冲高回落、放量普跌"，成交1.44万亿（放量741亿）但为<strong>抛售量</strong>；涨跌比1:3.89、涨停36<跌停28、主力净流出622.85亿；<strong>隔夜美股续跌（纳指-1.08%、费半-4.57%、英伟达-4.60%并遭标普下调评级）、油价涨超3%</strong>。<strong>12/23策略核心：防御底仓为主（红利/银行+军工独立+消费超跌反弹不追高），制造方向只做回踩，科技链一律不接飞刀；高开>2%不追。</strong></blockquote>
+<div class="table-wrap"><table>
+  <thead><tr><th>#</th><th>风格</th><th>代码</th><th>名称</th><th>12/22收盘</th><th>组合权重</th><th>核心逻辑</th><th>买入区间</th><th>止盈位</th><th>止损位</th><th>操作纪律</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><strong>防御底仓·红利银行</strong></td><td>600036</td><td><strong>招商银行</strong></td><td>42.93</td><td><strong>30%</strong></td><td>银行龙头、高股息；<strong>银行12/22主力+8.62亿（全市场第二）、板块<span class="up">+1.48%</span>涨幅第三</strong>；LPR连续19个月不变（1Y 3.00%/5Y 3.50%）缓解息差压力；中金"基本面与资金面双稳的安全资产"；<strong>中证红利<span class="up">+0.65%</span>最强、四线粘合42.47–42.53后向上突破</strong>，距60日高44.00仅<span class="down">-2.43%</span>；风险：银行d5-15.10/d10-87.11/d20-174.05亿中期仍净流出，属防御脉冲</td><td>42.50–42.95（分两批，首批1/2）</td><td><strong>45.20（<span class="up">+5.3%</span>）</strong> 减半；<strong>45.80（<span class="up">+6.7%</span>）</strong> 清仓</td><td><strong>41.30（<span class="down">-3.8%</span>，破四线粘合区）</strong> 无条件止损</td><td>作为组合"压舱石"，<strong>只在回踩42.6附近买、不追高</strong>；若中证红利单日跌>1%或银行d1再度流出>20亿则减半；持有2周，目标为修复至60日高44.00上方</td></tr>
+    <tr><td>2</td><td><strong>趋势防守·军工船舶/自主可控</strong></td><td>600150</td><td><strong>中国船舶</strong></td><td>36.66</td><td><strong>20%</strong></td><td>船舶制造龙头（军船+民船+海洋装备），<strong>12/22逆势<span class="up">+1.19%</span></strong>；量比1.20、站上MA5/MA10/MA20/MA60全均线，MACD零轴上方红柱放大54%、KDJ低位金叉；出口管制升级+民企参与国家重大项目（海洋装备/高端制造）强化自主可控叙事；距60日高40.12有<span class="down">-8.62%</span>空间；风险：国防军工d1-7.75亿四窗口全负，需板块止跌配合</td><td>35.90–36.60</td><td><strong>39.60（<span class="up">+8.0%</span>）</strong> 减半；<strong>40.50（<span class="up">+10.5%</span>）</strong> 清仓</td><td><strong>35.10（<span class="down">-4.2%</span>，破MA20 35.80/MA60 35.82）</strong></td><td>独立于科技链的"硬资产+军工"趋势股；<strong>若军工板块单日再跌>1.5%或中国船舶跌破MA5 36.12收盘不收回，减半</strong>；高开>2%（>37.39）不追</td></tr>
+    <tr><td>3</td><td><strong>稳健成长·工控/高端制造</strong></td><td>300124</td><td><strong>汇川技术</strong></td><td>57.91</td><td><strong>20%</strong></td><td>工控（变频器/伺服/PLC）+新能源汽车电驱龙头；<strong>机械设备d20+40.44亿为全市场第一（中期底仓在）</strong>，12/22仅<span class="down">-1.15%</span>明显抗跌；<strong>逆势<span class="up">+0.96%</span>、创近60日收盘新高</strong>，MACD零轴上方红柱持续放大、KDJ多头；距MA20<span class="up">+4.51%</span>尚可控；风险：机械d1-29.62/d5-50.91亿短期失血，J值83.6偏高</td><td>56.80–57.80</td><td><strong>63.00（<span class="up">+8.8%</span>）</strong> 减半；<strong>64.50（<span class="up">+11.4%</span>）</strong> 清仓</td><td><strong>54.90（<span class="down">-5.2%</span>，破MA20 55.41）</strong></td><td><strong>只在回踩MA5(57.35)附近分批、不追新高</strong>；若机械板块d1再流出>30亿或跌破MA20收盘不收回，减半；创业板指波动大（12/22 <span class="down">-3.40%</span>），单笔风险敞口≤7%</td></tr>
+    <tr><td>4</td><td><strong>主题弹性·农业/粮食安全</strong></td><td>300189</td><td><strong>神农种业</strong></td><td>5.35</td><td><strong>15%</strong></td><td>种业/粮食安全标的（玉米、水稻种子）；<strong>农林牧渔d1+1.11亿（8个净流入行业之一）、板块<span class="up">+0.04%</span>抗跌</strong>；八部门方案支持民企参与农业科技/未来产业重大项目；量比1.55、站上MA5(5.20)/MA20(5.09)、MACD金叉红柱放大、距60日高仍有<span class="down">-20.15%</span>空间；风险：<strong>换手21.54%偏高、MA60(5.28)刚收复、DIF仅0.028接近零轴</strong>，属高波动主题股</td><td>5.15–5.35</td><td><strong>5.95（<span class="up">+11.2%</span>）</strong> 减半；<strong>6.20（<span class="up">+15.9%</span>）</strong> 清仓</td><td><strong>4.93（<span class="down">-7.9%</span>，破MA20 5.09）</strong></td><td><strong>小仓位博弈、不重仓</strong>；仅在回踩5.20附近介入，冲高><span class="up">+6%</span>（>5.67）不追；若农业板块转跌>1%或换手率再度>25%且收阴，次日减半</td></tr>
+    <tr><td>5</td><td><strong>进攻仓·机器人减速器</strong></td><td>002896</td><td><strong>中大力德</strong></td><td>60.89</td><td><strong>15%</strong></td><td>机器人减速器（RV/谐波）核心；<strong>12/22机器人概念局部活跃</strong>（粤宏远A 4连板、圣龙股份/铭利达/锋龙股份涨停）、财联社"减速器"板块主力净流入居前；<strong>当日主力净流入+0.37亿</strong>；量比1.17、站上MA5/MA20/MA60，距60日高63.31仅<span class="down">-3.81%</span>；八部门方案支持具身智能；风险：<strong>距MA20<span class="up">+9.28%</span>乖离偏大、J值87.2接近超买</strong>，大盘弱时易补跌</td><td>58.50–60.50</td><td><strong>67.00（<span class="up">+10.0%</span>）</strong> 减半；<strong>69.50（<span class="up">+14.1%</span>）</strong> 清仓</td><td><strong>55.30（<span class="down">-9.2%</span>，破MA20 55.72）</strong></td><td><strong>进攻仓中权重最小（15%），只做回踩、坚决不追高</strong>；若12/23机器人板块开盘冲高>2%则放弃买入；跌破MA5 59.06且收盘不收回，次日减半；止损幅度较宽，须严格控制单笔仓位</td></tr>
+  </tbody>
+</table></div>
+<p><strong>组合结构说明</strong>：防御仓（1+2）<strong>50%</strong>、稳健成长（3）<strong>20%</strong>、主题弹性（4）<strong>15%</strong>、进攻（5）<strong>15%</strong>。与上期（12/22晨报）相比：<strong>① 仓位纪律下调一档</strong>——上期"四成左右（35%–45%）"，12/22收盘后上证跌破MA5/MA10/MA20、创业板<span class="down">-3.40%</span>创60日高回撤32.8%、涨停36<跌停28、主力净流出622.85亿，<strong>全面转弱</strong>，本期降至<strong>三成左右（25%–35%，中枢30%）</strong>；<strong>② 结构由"进攻65%+防御15%"改为"防御50%+成长20%+弹性/进攻30%"</strong>——上期组合（拓普集团25%/中望软件20%/药明康德20%/中兴通讯20%/招行15%）中，中望软件<span class="down">-2.34%</span>、中兴通讯<span class="down">-1.38%</span>、药明康德<span class="down">-0.31%</span>均受科技退潮冲击，<strong>本期将科技（软件/通信/医药）全部清零</strong>；<strong>③ 新增中国船舶（军工独立走势）与神农种业（农业防御+主题弹性）</strong>，<strong>保留汇川技术为核心的制造方向（机械d20全市场第一）</strong>，<strong>中大力德替代拓普集团作为机器人链的小仓位进攻</strong>（拓普集团12/22仅<span class="up">+0.06%</span>，但汽车零部件中期资金仍最完整，作为观察备选）；<strong>④ 防御腿从15%上调至30%</strong>——12/22验证了"银行/红利在外部冲击下才是真正的避风港"。</p>
+<hr>
+<h2>六、风险提示与操作建议</h2>
+<h3>6.1 总体建议仓位：三成左右（25%–35%，中枢30%）</h3>
+<p><strong>较上期（12/22晨报）"四成左右（35%–45%，中枢40%）"下调一档</strong>——上期"加至五成"的条件全部落空，且"回落至三成"的触发条件已有两项成立：① 上证收盘跌破MA20（3617.03）→ 收3603.06 <strong>✓</strong>；② 成交额<1.25万亿 <strong>✗</strong>（1.44万亿）；③ 创业板指跌破MA20（2354.75）→ 收2284.84 <strong>✓</strong>；④ 计算机/传媒单日净流出>60亿 → 计算机-61.06亿 <strong>✓</strong>（传媒-23.94亿未达）；⑤ 跌停>40家 <strong>✗</strong>（28家）。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>支撑不低于三成的理由</th><th>制约上限的理由（不超四成）</th></tr></thead>
+  <tbody>
+    <tr><td>① <strong>护盘资金真实入场</strong>：沪深300ETF华泰柏瑞单日成交195.6亿（创近11个月天量）、12月以来股票ETF净流入约1425亿、连续13日净流入；上证尾盘险守3600点；沪深300仅<span class="down">-0.78%</span>、上证50 <span class="down">-0.04%</span>，<strong>非全面性恐慌</strong></td><td>① <strong>指数破位</strong>：上证失守MA5/MA10/MA20，创业板/科创50跌3.40%/3.73%收在全天最低、科创50四连阴创月内新低；创业板距60日高<span class="down">-32.80%</span></td></tr>
+    <tr><td>② <strong>量能维持万亿以上</strong>：沪深京1.44万亿（放量741亿），<strong>未跌破1万亿</strong>，流动性仍在；央行净回笼但DR001降至1.25%附近、资金面转宽；两融2.07万亿仍在高位</td><td>② <strong>放量下跌+宽幅走弱</strong>：涨跌比1:3.89、涨停36<跌停28、连板晋级率22.22%，<strong>最高标国光电器尾盘跌停</strong>，亏钱效应显著；主力净流出622.85亿（电子+通信合计-415亿）</td></tr>
+    <tr><td>③ <strong>政策底与流动性底明确</strong>：中央经济工作会议"稳市机制"、八部门民企参与国家重大项目方案、商务部扩内需部署、LPR连续19个月不变、央行12/23在港发600亿央票维护汇率</td><td>③ <strong>外部冲击未消</strong>：美《2026年出口管制现代化法案》已送签，中方反制表态强硬；隔夜费半<span class="down">-4.57%</span>、英伟达<span class="down">-4.60%</span>并遭标普下调评级；OpenAI GPT-Ada引发"硬件通缩"重定价；<strong>10年美债重上5%、美联储点阵图指向2027年加息</strong></td></tr>
+    <tr><td>④ <strong>中期资金仍有正方向</strong>：汽车（d10+34.15/d20+11.46）、机械设备（d20+40.44）、有色（d20+10.48）、美容护理（四窗口全正）；中证红利四线之上、距60日高仅<span class="down">-1.91%</span></td><td>④ <strong>防御资金量级不足</strong>：食饮/银行/地产/交运/农业合计净流入仅约25亿，而电子单日流出274.81亿；<strong>煤炭/石油d1也为负</strong>，防御方向缺少持续增量</td></tr>
+    <tr><td>⑤ <strong>中证1000/国证2000仍站MA20上方（<span class="up">+0.48%</span>/<span class="up">+1.14%</span>）</strong>，小微盘趋势未破坏；港股恒指<span class="up">+0.07%</span>、美股中概金龙<span class="up">+1.24%</span>，<strong>中国资产相对抗跌</strong></td><td>⑤ <strong>年末资金面与风格切换风险</strong>：12月仅剩6个交易日，机构考核结算、调仓压力；连板股退潮（西安饮食/首开股份/国光电器跌停）提示高位题材回落未完</td></tr>
+  </tbody>
+</table></div>
+<h3>6.2 加减仓触发条件（纪律化，非主观判断）</h3>
+<p><strong>回升至四成（需同时满足3条以上）</strong>：</p>
+<ul>
+<li>沪深京成交额 <strong>≥ 1.50万亿</strong> 且 <strong>上证收阳</strong>（确认放量承接而非放量下跌）</li>
+<li>上证收盘 <strong>收复MA20（3617.03）且站稳3620上方</strong></li>
+<li><strong>电子 + 通信单日合计净流出收窄至 < 50亿</strong>，或其中之一转为净流入</li>
+<li>涨停家数 <strong>≥ 60家</strong> 且 跌停 <strong>≤ 15家</strong>，连板高度回升至4板以上</li>
+<li>全市场涨跌家数比 <strong>≥ 1:1</strong></li>
+</ul>
+<p><strong>进一步减至两成（任一触发）</strong>：</p>
+<ul>
+<li>上证收盘跌破 <strong>3580</strong>（12/22低点3595.26下方）且次日不能收回</li>
+<li>成交额 <strong>< 1.20万亿</strong>（缩量阴跌）</li>
+<li>创业板指跌破 <strong>2250</strong> 或 科创50跌破 <strong>1250</strong></li>
+<li>跌停家数 <strong>> 50家</strong> 或 涨停 < 25家</li>
+<li>电子/通信单日再净流出 <strong>> 250亿</strong></li>
+</ul>
+<h3>6.3 风险提示</h3>
+<p>1. <strong>出口管制升级与反制的不确定性（最高优先级）</strong>：美《2026年出口管制现代化法案》获众议院331票全票通过、待总统签署，中方商务部/半导体行业协会表态"坚决反制"、建议重审美半导体进口关税与精准制裁。<strong>若双方措施继续升级，影响可能由半导体扩散至更广泛科技产业链及全球算力基建节奏</strong>；A股光模块/PCB/存储/半导体设备已用<span class="down">-4%</span>~<span class="down">-7%</span>定价第一轮冲击，但<strong>在法案正式签署、中方反制落地前，任何反弹都可能是下跌中继</strong>——组合已清零电子/通信/计算机/传媒，<strong>严禁抄底"易中天"与半导体设备</strong>。</p>
+<p>2. <strong>"硬件通缩"叙事对AI算力链估值的二次杀</strong>：OpenAI GPT-Ada称同等推理流量下硬件投入可从1亿美元降至最低2800万美元，叠加集邦下调2027年DRAM/NAND需求、伦敦证交所研究警示超大规模云厂商自由现金流2027年或转亏1890亿美元、摩根大通/摩根士丹利减持中际旭创H股、伯里清仓英伟达看涨期权——<strong>AI资本开支的融资可持续性正被重新定价</strong>，光模块/CPO/PCB/存储的"景气度信仰"松动，<strong>需看到海外云厂资本开支指引与订单确认信号才能重新评估</strong>。</p>
+<p>3. <strong>放量下跌后的二次探底风险</strong>：12/22放量741亿至1.44万亿、主力净流出622.85亿、涨停36<跌停28、连板晋级率降至22.22%、最高标国光电器尾盘跌停；历史经验显示<strong>放量长阴后3个交易日内若不能收复MA20（3617.03）并缩量企稳，易出现二次探底</strong>（10月23日低点是下方关键支撑参考）。<strong>组合已按纪律降至三成，若上证失守3580再降至两成。</strong></p>
+<p>4. <strong>高估值成长与双创权重继续失血风险</strong>：创业板指<span class="down">-3.40%</span>收于全天最低、距60日高<span class="down">-32.80%</span>；科创50<span class="down">-3.73%</span>四连阴创月内新低、距60日高<span class="down">-23.10%</span>；创业板50<span class="down">-1.68%</span>、科创创业50<span class="down">-4.48%</span>。<strong>权重股（新易盛、中际旭创、天孚通信、深南电路、长鑫科技）的止跌是判断风险偏好修复的核心风向标</strong>，在其企稳前成长仓位不超过20%。</p>
+<p>5. <strong>防御方向"价涨资金不认"的持续性风险</strong>：煤炭<span class="up">+1.28%</span>但d1-2.66亿、石油石化<span class="up">+1.53%</span>但d1-0.89亿、交运<span class="up">+0.84%</span>仅+1.65亿、银行<span class="up">+1.48%</span>但d10-87.11/d20-174.05亿、食饮<span class="up">+1.70%</span>但d5-30.90/d10-56.33亿——<strong>防御板块中期资金普遍仍为净流出，本轮回升更多是避险脉冲</strong>；若外部冲击缓和、风险偏好回升，资金可能快速回流成长、防御方向回吐（参考12/21与12/22两日风格完全反转）。</p>
+<p>6. <strong>食品饮料/大消费仅为超跌反弹的风险</strong>：12/22涨停的来伊份仅2连板、良品铺子/安记食品/日辰股份首板，<strong>板块内缺乏人气抱团品种</strong>；茅台<span class="up">+1.94%</span>更多被长线配置资金视为"传统红利平替"；行业三季报白酒营收/净利同比<span class="down">-7.60%</span>/<span class="down">-9.50%</span>，<strong>需求端动销数据未验证</strong>；中金/德邦的"底部"判断是中期视角，短期追高（尤其高开>3%）风险大于收益。</p>
+<p>7. <strong>地缘与油价—输入性通胀的传导风险</strong>：美军阿曼湾打击商船、胡塞袭击沙特阿美设施与吉赞港，<strong>国际油价单日涨超3%</strong>；油价上行虽利好石油石化/油运，但<strong>对中下游制造（化工、交运、消费）构成成本压力</strong>，并可能推升美国通胀预期→强化美联储加息路径（点阵图已指向2027年加息）→压制全球高估值资产。<strong>油价若持续站上高位，需警惕"类滞胀"交易回归。</strong></p>
+<p>8. <strong>机器人/减速器等主题拥挤度风险</strong>：粤宏远A已4连板、圣龙股份/铭利达/锋龙股份涨停，中大力德距MA20<span class="up">+9.28%</span>、J值87.2接近超买；此类方向<strong>依赖事件与情绪，业绩验证不足</strong>（八部门方案是中期制度利好、非即期订单）；<strong>组合中机器人仓位仅15%，跌破MA5 59.06即减半，不参与连板接力与打板。</strong></p>
+<p>9. <strong>杠杆与两融边际转弱风险</strong>：两融余额20717.78亿（-85.57亿），融资余额20492.18亿；若指数继续下跌触及平仓线，可能引发被动去杠杆，放大波动；<strong>关注每日两融余额变化，若连续3日下降超100亿/日，视为风险升级信号。</strong></p>
+<p>10. <strong>本报告性质</strong>：所有价格、技术指标、资金数据均来自公开数据源（东方财富妙想数据库/腾讯财经/新浪财经/财联社/上海证券报/证券时报/新华财经），<strong>未来走势取决于市场，止损纪律比选股更重要</strong>；报告为研究分析，不构成任何投资建议。</p>
+<hr>
+<h2>附：上期推荐复盘（12月22日晨报 → 12月22日收盘）</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>组别</th><th>标的</th><th>权重</th><th>12/21收盘</th><th>12/22收盘</th><th>当日涨跌</th><th>评价</th></tr></thead>
+  <tbody>
+    <tr><td><strong>策略组</strong></td><td>拓普集团 601689</td><td>25%</td><td>52.47</td><td>52.50</td><td><strong><span class="up">+0.06%</span></strong></td><td>✅ 汽车零部件龙头抗跌，止损49.40未触及</td></tr>
+    <tr><td></td><td>中望软件 688083</td><td>20%</td><td>50.86</td><td>49.67</td><td><strong><span class="down">-2.34%</span></strong></td><td>❌ 计算机"一日游"退潮（d1 -61.06亿），跌破MA5/MA20；止损47.30未触及</td></tr>
+    <tr><td></td><td>药明康德 603259</td><td>20%</td><td>156.68</td><td>156.20</td><td><strong><span class="down">-0.31%</span></strong></td><td>✅ 医药生物<span class="down">-0.66%</span>相对抗跌，止损148.00未触及</td></tr>
+    <tr><td></td><td>中兴通讯 000063</td><td>20%</td><td>28.35</td><td>27.96</td><td><strong><span class="down">-1.38%</span></strong></td><td>❌ 通信<span class="down">-5.06%</span>重挫，中兴跌幅小于板块；止损26.80未触及</td></tr>
+    <tr><td></td><td>招商银行 600036</td><td>15%</td><td>42.52</td><td>42.93</td><td><strong><span class="up">+0.96%</span></strong></td><td>✅ 银行<span class="up">+1.48%</span>、主力+8.62亿，防御底仓贡献正收益</td></tr>
+    <tr><td></td><td><strong>策略组加权收益</strong></td><td>—</td><td>—</td><td>—</td><td><strong><span class="down">-0.65%</span></strong></td><td><strong>跑输上证0.07pct（上证<span class="down">-0.58%</span>）、跑赢创业板2.75pct、跑赢中证1000 1.37pct</strong></td></tr>
+    <tr><td><strong>技术组</strong></td><td>拓普集团</td><td>等权</td><td>52.47</td><td>52.50</td><td><strong><span class="up">+0.06%</span></strong></td><td>✅</td></tr>
+    <tr><td></td><td>中望软件</td><td>等权</td><td>50.86</td><td>49.67</td><td><strong><span class="down">-2.34%</span></strong></td><td>❌</td></tr>
+    <tr><td></td><td>凯莱英 002821</td><td>等权</td><td>146.96</td><td>144.80</td><td><strong><span class="down">-1.47%</span></strong></td><td>❌ CRO回落</td></tr>
+    <tr><td></td><td>埃斯顿 002747</td><td>等权</td><td>28.72</td><td>28.64</td><td><strong><span class="down">-0.28%</span></strong></td><td>✅ 机器人方向抗跌</td></tr>
+    <tr><td></td><td>蓝色光标 300058</td><td>等权</td><td>12.60</td><td>12.26</td><td><strong><span class="down">-2.70%</span></strong></td><td>❌ 传媒<span class="down">-1.46%</span>、AI应用退潮</td></tr>
+    <tr><td></td><td><strong>技术组等权收益</strong></td><td>—</td><td>—</td><td>—</td><td><strong><span class="down">-1.35%</span></strong></td><td><strong>跑输上证0.77pct、跑输创业板2.05pct</strong></td></tr>
+  </tbody>
+</table></div>
+<p><strong>复盘结论</strong>：</p>
+<ul>
+<li><strong>市场判断偏差</strong>：12/22晨报将仓位上调至"四成左右"，基于"12/21普涨修复+政策托底+外资看多"的判断；实际上12/22遭遇<strong>外部出口管制法案+OpenAI硬件通缩双重冲击</strong>，灰犀牛压倒了技术面修复。<strong>教训：未把"美众议院331票通过芯片法案送签"作为下调仓位的硬约束，对隔夜外部尾部风险定价不足</strong>——本期已将"外部冲击未消"写入核心约束并降仓至三成。</li>
+<li><strong>结构判断有效</strong>：防御腿<strong>招商银行<span class="up">+0.96%</span></strong>、制造腿<strong>拓普集团<span class="up">+0.06%</span></strong>、<strong>埃斯顿<span class="down">-0.28%</span></strong> 均跑赢，验证了"红利+汽车/机械"的底仓选择；但<strong>科技腿全线跑输</strong>（中望软件<span class="down">-2.34%</span>、蓝色光标<span class="down">-2.70%</span>、凯莱英<span class="down">-1.47%</span>、中兴通讯<span class="down">-1.38%</span>），说明<strong>在出口管制升级阶段，"超跌反弹/政策催化"类科技仓位不具备防御性</strong>——本期已清零科技（软件/通信/医药），改为食品饮料/银行/军工/机械。</li>
+<li><strong>本期延续纪律</strong>：所有标的<strong>高开>2%不追、涨停不追、跌破止损无条件离场</strong>；总仓位三成左右（25%–35%），若上证失守3580或电子/通信单日再流出>250亿，降至两成。</li>
+</ul>
+<hr>
+<p>*本报告数据来源：东方财富妙想金融数据库、腾讯财经行情、新浪财经K线、财联社、上海证券报、证券时报、新华财经、同花顺、东方财富、期货日报、中国证券报公开报道。报告生成时间：2026年12月23日。*</p>
+        </div>
+
+        <div class="footer">
+            <p>⚠️ 本报告仅供研究参考，不构成投资建议。投资有风险，入市需谨慎。</p>
+            <p style="margin-top:4px;">数据来源：东方财富网 · 妙想API ｜ 自动生成</p>
+        </div>
+    </div>
+
+    <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        // 给 h2 添加 id 用于锚点导航
+        document.querySelectorAll('h2').forEach((h2, i) => {
+            h2.id = 'section-' + (i + 1);
+        });
+
+        // 回到顶部按钮
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backTop');
+            btn.style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+    </script>
+</body>
+</html>
